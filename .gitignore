@@ -1,0 +1,30 @@
+# Windows
+[Dd]esktop.ini
+Thumbs.db
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+
+# Node.js
+node_modules/
+.home/
+.claude*
+.cache/
+.npm/
+.bun/
+.local/
+.config/
+.knit/
+.DS_Store
+*.log
+screenshots/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*

@@ -1,0 +1,25 @@
+Use case: stylized-concept
+Asset type: split-screen football history character poster
+Style library: gpt-image-2-style-library, illustrated character poster style, cinematic sports editorial illustration, painterly digital art, crisp heroic portraits, high detail, dramatic rim light
+
+Primary request:
+Create a left-right split-screen football poster. The left side celebrates the top 6 number 10 players in FC Barcelona history. The right side celebrates iconic number 10 players in Real Madrid history. The image should feel like a premium illustrated character poster, not a realistic photograph.
+
+Subjects:
+Left side, FC Barcelona number 10 legends: Lionel Messi, Ronaldinho, Rivaldo, Romario, Diego Maradona, Juan Roman Riquelme.
+Right side, Real Madrid number 10 legends: Luka Modric, Luis Figo, Ferenc Puskas, Mesut Ozil, James Rodriguez, Michael Laudrup.
+
+Scene/backdrop:
+A bold vertical split down the center. The Barcelona half uses deep red and royal blue stadium-light atmosphere. The Real Madrid half uses white, gold, and deep navy stadium-light atmosphere. Use abstract football pitch geometry, floodlights, subtle crowd energy, and motion strokes. No official club crest, no sponsor logo, no brand marks.
+
+Composition/framing:
+Landscape poster, 16:9. Two mirrored team panels. Each side has six stylized half-body player portraits arranged in layered depth, with the most recognizable central figure slightly larger. Dynamic diagonal composition, dramatic poster lighting, strong silhouettes, clean negative space near the top, premium magazine-cover polish.
+
+Text:
+Only use a large clean number "10" on each side if text is included. Do not add player names, club names, slogans, captions, or extra words.
+
+Constraints:
+Illustration style only. Make each player recognizable through era-appropriate hairstyle, face shape, posture, and abstract kit colors, but avoid exact replicated logos, sponsors, or official crests. Keep the split-screen balance clear: Barcelona on the left, Real Madrid on the right. No photorealism, no watermark, no extra teams, no trophy clutter, no distorted faces, no unreadable text.
+
+Output intent:
+High-resolution polished poster suitable for a game/article cover image.
