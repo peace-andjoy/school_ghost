@@ -1,4 +1,6 @@
-GameGlobal.canvas = wx.createCanvas();
+const canvas = wx.createCanvas();
+
+GameGlobal.canvas = canvas;
 
 const windowInfo = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
 
@@ -7,3 +9,4 @@ canvas.height = windowInfo.screenHeight;
 
 export const SCREEN_WIDTH = windowInfo.screenWidth;
 export const SCREEN_HEIGHT = windowInfo.screenHeight;
+export { canvas };

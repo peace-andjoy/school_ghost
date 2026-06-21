@@ -1,4 +1,4 @@
-/**
+﻿/**
  * game-web.js
  * 将原微信小游戏 js/main.js 的逻辑完整移植到浏览器 Canvas，
  * 不依赖任何 wx.* API，自带全部绘图函数。
@@ -9,22 +9,29 @@ const CASE_TITLE   = '图书馆深夜的神秘歌声';
 const SEARCH_LIMIT = 90;
 
 const STORY_FLOW = [
-  'prologue','caseSelect','intro','searchA','bridge','searchB','preQuestion','question','truth','result'
+  'prologue','blackout','caseSelect','intro','searchA','bridge','searchB','preQuestion','question','truth','result'
 ];
 
 const scenes = {
   prologue: {
     eyebrow:'入社说明', title:'百团大战',
     dialogue:[
-      {speaker:'旁白', text:'开学一个月后，学校的"百团大战"开始了。'},
-      {speaker:'旁白', text:'操场上全是帐篷和传单，广播里一遍遍报着社团名字。'},
-      {speaker:'旁白', text:'你本来只是路过，却在角落看见一张有点旧的海报。'},
-      {speaker:'你',   text:'校园怪谈调查社……这名字听起来不像正经社团。'},
-      {speaker:'旁白', text:'海报下面写着：招新中，胆量不限，能写报告优先。'},
-      {speaker:'旁白', text:'你犹豫了一会儿，还是走向了那张桌子。'},
+      {speaker:'旁白', text:'开学一个月后，学校的社团招新"百团大战"开始了。'},
+      {speaker:'旁白', text:'操场上布满了帐篷，学长学姐们大声吆喝，热闹非凡。'},
+      {speaker:'旁白', text:'你本来只是路过，却在角落看见一张风格独特的海报。', bg:'/images/case1/scenes/poster.jpg'},
+      {speaker:'旁白', text:'「校园怪谈调查社」招新！\n专业调查校园一切灵异事件！\n爱看推理小说者、胆大者优先。', bg:'/images/case1/scenes/poster.jpg'},
+      {speaker:'旁白', text:'平时就爱看侦探小说的你，果断走向了那张桌子。', bg:'/images/case1/scenes/poster.jpg'},
     ],
     button:'查看第一起案件'
   },
+  blackout: {
+    eyebrow:'', title:'',
+    dialogue:[
+      {speaker:'旁白', text:'就这样，你加入了校园怪谈调查社。\\n一周后的深夜，第一起委托来了……'},
+    ],
+    button:'查看案件档案'
+  },
+
   caseSelect: {
     eyebrow:'案件档案 01', title:CASE_TITLE,
     dialogue:[
@@ -32,28 +39,26 @@ const scenes = {
       {speaker:'档案', text:'地点：校图书馆三楼。时间：23:58。'},
       {speaker:'社长', text:'值班同学说，歌声是从三楼公共区传出来的。'},
       {speaker:'你',   text:'三楼这个时间不是已经闭馆了吗？'},
-      {speaker:'社长', text:'所以才需要你去看一眼。别急着害怕，先记线索。'},
+      {speaker:'社长', text:'这就是事件的蹊跷之处了。'},
     ],
     button:'接受案件'
   },
   intro: {
-    eyebrow:'开场', title:'深夜来电',
+    eyebrow:'开场', title:'图书馆门口',
     dialogue:[
       {speaker:'旁白', text:'夜里 11 点 58 分，你站在图书馆门口。'},
       {speaker:'旁白', text:'自动门慢慢打开，大厅只剩几盏灯还亮着。'},
-      {speaker:'你',   text:'这里白天明明很普通，晚上怎么像换了个地方。'},
-      {speaker:'社长', text:'先查公共区。越像怪谈，越要从普通设备开始看。'},
-      {speaker:'旁白', text:'你打开手机记录，走向三楼。'},
+      {speaker:'社长', text:'先在公共区域查找线索。'},
+      {speaker:'旁白', text:'你颤颤巍巍地走向三楼。'},
     ],
     button:'进入现场'
   },
   bridge: {
-    eyebrow:'线索汇总', title:'声音没有消失',
+    eyebrow:'线索汇总', title:'声音不来自广播',
     dialogue:[
-      {speaker:'你',       text:'公共音箱没有播放记录，接收器却有连接痕迹。'},
-      {speaker:'值班学生', text:'歌声不是一直响，是突然出来一句，又没了。'},
-      {speaker:'社长',     text:'那就不像普通广播。去监控室，看声音出现前谁进过三楼。'},
-      {speaker:'旁白',     text:'你把线索拍下来，推开了监控室的门。'},
+      {speaker:'你',       text:'公共音箱没有播放记录。'},
+      {speaker:'社长',     text:'那就不是广播的声音。去监控室，看看声音出现前谁进过三楼。'},
+      {speaker:'旁白',     text:'你推开了监控室的门。'},
     ],
     button:'前往监控室'
   },
@@ -61,21 +66,19 @@ const scenes = {
     eyebrow:'审问前', title:'嫌疑人出现',
     dialogue:[
       {speaker:'旁白',       text:'监控回放里，三个人先后接近过三楼。'},
-      {speaker:'管理员',     text:'我只是巡查，三楼最近设备老出问题。'},
-      {speaker:'复习学生',   text:'我在背公式，听见歌声以后就什么都背不进去了。'},
-      {speaker:'戴耳机同学', text:'我确实进过朗读亭，但只是试一下系统。'},
-      {speaker:'社长',       text:'"试一下"通常是事故报告里最常见的开头。'},
+      {speaker:'管理员',     text:'我只是巡查，三楼最近设备老出问题。', portrait:'图书馆管理员'},
+      {speaker:'复习学生',   text:'我复习得太困了，上去提提神。', portrait:'熬夜复习的学生'},
+      {speaker:'戴耳机同学', text:'我在三楼的朗读亭里背书。', portrait:'神秘戴耳机同学'},
+      {speaker:'社长',       text:'发挥你的聪明才智，谁是罪魁祸首？'},
     ],
     button:'开始审问'
   },
   truth: {
     eyebrow:'真相', title:'朗读亭 K 歌事故',
     dialogue:[
-      {speaker:'你',         text:'真相不是幽灵，是朗读亭被改成了 K 歌房。'},
-      {speaker:'旁白',       text:'有人把朗读亭的系统换成了 K 歌界面。'},
-      {speaker:'旁白',       text:'音频又连到了遗留的蓝牙设备上，声音才会忽远忽近。'},
-      {speaker:'戴耳机同学', text:'我只是想看看朗读亭能不能有更多用途。'},
-      {speaker:'社长',       text:'有。现在它的用途是写检讨。'},
+      {speaker:'你',         text:'戴耳机同学根本不是在朗读亭里背书，是在纵情高歌！'},
+      {speaker:'旁白',       text:'朗读亭的系统被改装成了 K 歌系统。'},
+      {speaker:'旁白',       text:'戴耳机同学近期将参加校园歌手大赛，所以在这里练歌，但隔音不好，歌声隐隐约约传了出去。'},
     ],
     button:'查看结算'
   },
@@ -83,10 +86,7 @@ const scenes = {
     eyebrow:'结案', title:'调查完成',
     dialogue:[
       {speaker:'旁白',       text:'案件定性：朗读亭非法改装与深夜扰民。'},
-      {speaker:'管理员',     text:'我会给朗读亭加锁，也会重新检查音箱权限。'},
-      {speaker:'戴耳机同学', text:'那我的沉浸式练歌空间项目……'},
-      {speaker:'社长',       text:'沉浸式暂停。先把系统恢复原样。'},
-      {speaker:'旁白',       text:'这是你加入调查社后的第一份结案记录。'},
+      {speaker:'社长',       text:'调查报告写得不错，不过，题目怎么是《麦霸的诞生》？'},
     ],
     button:'重新调查'
   }
@@ -96,78 +96,73 @@ const searchScenes = {
   searchA: {
     eyebrow:'现场调查 1/2', title:'图书馆公共区域', next:'bridge', hint:'找齐 5 个线索',
     clues:[
-      {id:'earbud',   label:'蓝牙耳机',   x:0.15, y:0.15, r:22, size:0.05, icon:'/images/case1/clues/item_earbud-1.png',   note:'耳机指示灯还在闪，像刚断开连接。'},
-      {id:'borrow',   label:'借阅记录',   x:0.35, y:0.47, r:24, size:0.09, icon:'/images/case1/clues/item_borrow-1-2.png', note:'深夜没有新增借阅，排除普通访客。'},
-      {id:'speaker',  label:'公共音箱',   x:0.88, y:0.10, r:28, size:0.11, icon:'/images/case1/clues/item_speaker-1.png',  note:'音箱通电正常，但没有深夜播放记录。'},
-      {id:'keys',     label:'管理员钥匙', x:0.25, y:0.65, r:22, size:0.07, icon:'/images/case1/clues/item_keys-1.png',     note:'钥匙在服务台，没有被临时取走。'},
-      {id:'wireless', label:'无线接收器', x:0.75, y:0.65, r:24, size:0.07, icon:'/images/case1/clues/item_wireless-1.png', note:'接收器有连接痕迹，但源头不在公共音箱。'},
+      {id:'earbud',   label:'蓝牙耳机',   x:0.15, y:0.15, r:22, size:0.05, icon:'/images/case1/clues/earbud.png',   note:'耳机指示灯还在闪，像刚断开连接。'},
+      {id:'borrow',   label:'借阅记录',   x:0.35, y:0.47, r:24, size:0.09, icon:'/images/case1/clues/borrow_record.png', note:'深夜没有新增借阅，排除普通访客。'},
+      {id:'speaker',  label:'公共音箱',   x:0.88, y:0.10, r:28, size:0.11, icon:'/images/case1/clues/speaker.png',  note:'音箱通电正常，但没有深夜播放记录。'},
+      {id:'keys',     label:'管理员钥匙', x:0.25, y:0.65, r:22, size:0.07, icon:'/images/case1/clues/manager_keys.png',     note:'钥匙在服务台，没有被临时取走。'},
+      {id:'wireless', label:'无线接收器', x:0.75, y:0.65, r:24, size:0.07, icon:'/images/case1/clues/wireless_receiver.png', note:'接收器有连接痕迹，但源头不在公共音箱。'},
     ]
   },
   searchB: {
     eyebrow:'现场调查 2/2', title:'图书馆监控室', next:'preQuestion', hint:'找齐 5 个线索',
     clues:[
-      {id:'usb',       label:'U 盘',       x:0.28, y:0.68, r:20, size:0.07, icon:'/images/case1/clues/sc_usb-1.png',      note:'U 盘标签上写着：朗读亭备份 v2。'},
-      {id:'songlist',  label:'歌单纸条',   x:0.55, y:0.45, r:22, size:0.09, icon:'/images/case1/clues/sc_songlist-1.png', note:'手写歌单，最后一首圈了红圈：《夜空中最亮的星》。'},
-      {id:'logbook',   label:'维修记录本', x:0.38, y:0.68, r:26, size:0.12, icon:'/images/case1/clues/sc_logbook-1.png',  note:'记录里写着：朗读模块备份，K 歌模块替换成功。'},
-      {id:'recorder',  label:'录音笔',     x:0.88, y:0.83, r:18, size:0.07, icon:'/images/case1/clues/sc_recorder-1.png', note:'录音笔里存着一段歌声排练，时间戳是昨晚 11:52。'},
-      {id:'keys',      label:'设备间钥匙', x:0.64, y:0.52, r:20, size:0.08, icon:'/images/case1/clues/sc_keys-1.png',     note:'钥匙牌上写着：朗读亭设备间。不该放在这里。'},
+      {id:'usb',       label:'U 盘',       x:0.28, y:0.68, r:20, size:0.07, icon:'/images/case1/clues/usb_drive.png',      note:'U 盘标签上写着：朗读亭备份 v2。'},
+      {id:'songlist',  label:'歌单纸条',   x:0.55, y:0.45, r:22, size:0.09, icon:'/images/case1/clues/songlist.png', note:'手写歌单，最后一首圈了红圈：《夜空中最亮的星》。'},
+      {id:'logbook',   label:'维修记录', x:0.38, y:0.68, r:26, size:0.12, icon:'/images/case1/clues/logbook.png',  note:'记录里写着：朗读模块备份，K 歌模块替换成功。'},
+      {id:'recorder',  label:'录音笔',     x:0.88, y:0.83, r:18, size:0.07, icon:'/images/case1/clues/recorder.png', note:'录音笔里存着一段歌声排练，时间戳是昨晚 11:52。'},
+      {id:'keys',      label:'设备间钥匙', x:0.64, y:0.52, r:20, size:0.08, icon:'/images/case1/clues/device_keys.png',     note:'钥匙牌上写着：朗读亭设备间。不该放在这里。'},
     ]
   }
 };
 
 const suspectCards = [
-  {name:'图书馆管理员',     color:'#8398a7', prop:'钥匙',  img:'/images/case1/suspect_manager-1.png'},
-  {name:'熬夜复习的学生',   color:'#80b779', prop:'书包',  img:'/images/case1/suspect_student-1.png'},
-  {name:'神秘戴耳机同学',   color:'#c982ce', prop:'耳机',  img:'/images/case1/suspect_headphones-1.png'},
+  {name:'图书馆管理员',     color:'#8398a7', prop:'钥匙',  img:'/images/case1/cards/suspect_manager.jpg'},
+  {name:'熬夜复习的学生',   color:'#80b779', prop:'书包',  img:'/images/case1/cards/suspect_student.jpg'},
+  {name:'神秘戴耳机同学',   color:'#c982ce', prop:'耳机',  img:'/images/case1/cards/suspect_headphones.jpg'},
 ];
 
 const evidenceCards = [
-  {name:'公共音箱记录',  type:'speaker', img:'/images/case1/evidence_speaker-1.png'},
-  {name:'K 歌系统界面', type:'screen',  img:'/images/case1/evidence_screen-1.png'},
-  {name:'借阅记录',     type:'paper',   img:'/images/case1/evidence_paper-1.png'},
+  {name:'公共音箱',  type:'speaker', img:'/images/case1/clues/speaker.png'},
+  {name:'歌单纸条', type:'screen',  img:'/images/case1/clues/songlist.png'},
+  {name:'借阅记录',     type:'paper',   img:'/images/case1/clues/borrow_record.png'},
 ];
 
-const correctAnswer = {suspect:'神秘戴耳机同学', evidence:'K 歌系统界面'};
+const correctAnswer = {suspect:'神秘戴耳机同学', evidence:'歌单纸条'};
 
-// 场景图路径（对应 public/images/case1/）
+// 场景图路径
 const SCENE_IMAGES = {
-  prologue:    '/images/case1/club_fair.png',
-  caseSelect:  '/images/case1/case_file.png',
-  intro:       '/images/case1/library_entrance.png',
-  searchA:     '/images/case1/library_v2-1.png',
-  bridge:      '/images/case1/library_speaker.png',
-  searchB:     '/images/case1/security_v3-1.png',
-  preQuestion: '/images/case1/suspects_v2-1.png',
-  question:    '/images/case1/interrogation.png',
-  truth:       '/images/case1/karaoke_booth.png',
-  result:      '/images/case1/report.png',
+  prologue:    '/images/case1/scenes/club_fair.jpg',
+  caseSelect:  '/images/case1/scenes/case_file.jpg',
+  intro:       '/images/case1/scenes/library_entrance.jpg',
+  searchA:     '/images/case1/scenes/library_public_area.jpg',
+  bridge:      '/images/case1/scenes/library_speaker.jpg',
+  searchB:     '/images/case1/scenes/security_room.jpg',
+  preQuestion: '/images/case1/scenes/suspects.jpg',
+  question:    '/images/case1/scenes/interrogation.jpg',
+  truth:       '/images/case1/scenes/karaoke_booth.jpg',
+  result:      '/images/case1/scenes/report.jpg',
 };
 
 // ─── 画布设置 ─────────────────────────────────────────────────────────────────
-const canvas = document.getElementById('gameCanvas');
+const canvas = wx.createCanvas();
+GameGlobal.canvas = canvas;
 const ctx    = canvas.getContext('2d');
+const requestFrame = typeof requestAnimationFrame === 'function'
+  ? requestAnimationFrame
+  : canvas.requestAnimationFrame.bind(canvas);
 
 function resize() {
-  // 以 9:16 比例适配视口，类似手机竖屏小游戏
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const ratio = 9 / 16;
-  let W, H;
-  if (vw / vh < ratio) { W = vw; H = Math.round(vw / ratio); }
-  else                  { H = vh; W = Math.round(vh * ratio); }
-  canvas.width  = W;
-  canvas.height = H;
-  canvas.style.width  = W + 'px';
-  canvas.style.height = H + 'px';
+  const info = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
+  canvas.width = info.windowWidth || info.screenWidth;
+  canvas.height = info.windowHeight || info.screenHeight;
 }
 resize();
-window.addEventListener('resize', () => { resize(); });
 
 // ─── 预加载图片 ───────────────────────────────────────────────────────────────
 const loadedImages = {};
 Object.entries(SCENE_IMAGES).forEach(([key, src]) => {
-  const img = new Image();
-  img.src = src;
+  const img = wx.createImage();
+  img.src = src.replace(/^\//, '');
   loadedImages[key] = img;
 });
 // 预加载线索物品图标
@@ -175,8 +170,8 @@ const clueIcons = {};
 Object.values(searchScenes).forEach(scene => {
   scene.clues.forEach(clue => {
     if (clue.icon) {
-      const img = new Image();
-      img.src = clue.icon;
+      const img = wx.createImage();
+      img.src = clue.icon.replace(/^\//, '');
       clueIcons[clue.id] = img;
     }
   });
@@ -186,10 +181,22 @@ Object.values(searchScenes).forEach(scene => {
 const cardImages = {};
 [...suspectCards, ...evidenceCards].forEach(item => {
   if (item.img) {
-    const img = new Image();
-    img.src = item.img;
+    const img = wx.createImage();
+    img.src = item.img.replace(/^\//, '');
     cardImages[item.name] = img;
   }
+});
+
+// 预加载对话行内嵌背景图
+const dialogueBgImages = {};
+Object.values(scenes).forEach(scene => {
+  (scene.dialogue || []).forEach(line => {
+    if (line.bg && !dialogueBgImages[line.bg]) {
+      const img = wx.createImage();
+      img.src = line.bg.replace(/^\//, '');
+      dialogueBgImages[line.bg] = img;
+    }
+  });
 });
 
 // ─── 游戏主类（完整移植自 js/main.js）────────────────────────────────────────
@@ -199,8 +206,8 @@ class Game {
     this.buttons        = [];
     this.found          = {};
     this.flyAnimations  = [];
-    this.panelCollapsed = false; // 已找到面板折叠状态
-    this.panelCollapseAt = 0;   // 自动折叠时间戳（0=不自动折叠）
+    this.panelCollapsed = false;
+    this.panelCollapseAt = 0;
     this.hintHighlight  = null;
     this.hintCount      = 3;    // 每关可用提示次数
     this.message        = '';
@@ -210,13 +217,10 @@ class Game {
     this.searchStartedAt  = Date.now();
     this.dialogueIndex    = 0;
 
-    // 触摸 / 鼠标统一处理
-    canvas.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width  / rect.width;
-      const scaleY = canvas.height / rect.height;
-      this.onTap((e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY);
+    wx.onTouchStart(event => {
+      const touch = event.touches && event.touches[0];
+      if (!touch) return;
+      this.onTap(touch.clientX, touch.clientY);
     });
 
     this.loop();
@@ -224,7 +228,7 @@ class Game {
 
   loop() {
     this.render();
-    requestAnimationFrame(() => this.loop());
+    requestFrame(() => this.loop());
   }
 
   // ── 输入 ──────────────────────────────────────────────────────────────────
@@ -242,12 +246,15 @@ class Game {
     this.stage         = stage;
     this.message       = '';
     this.dialogueIndex = 0;
+    if (this._blackoutTimer) { clearTimeout(this._blackoutTimer); this._blackoutTimer = null; }
+    if (stage === 'blackout') { this._blackoutTimer = setTimeout(() => this.advanceStory(), 4000); }
     if (this.isSearchStage()) {
       this.searchStartedAt = Date.now();
       this.found[stage] = this.found[stage] || {};
       this.hintCount = 3;
       this.hintHighlight = null;
       this.panelCollapsed = false;
+    this.panelCollapseAt = 0;
       this.panelCollapseAt = 0;
     }
   }
@@ -266,6 +273,20 @@ class Game {
     const i = STORY_FLOW.indexOf(stage);
     return (i === -1 || i === STORY_FLOW.length - 1) ? STORY_FLOW[0] : STORY_FLOW[i + 1];
   }
+  goBack() {
+    const scene = scenes[this.stage];
+    if (scene && this.dialogueIndex > 0) {
+      this.dialogueIndex--;
+      return;
+    }
+    const i = STORY_FLOW.indexOf(this.stage);
+    if (i > 0) {
+      const prev = STORY_FLOW[i - 1];
+      const prevScene = scenes[prev];
+      this.dialogueIndex = prevScene ? prevScene.dialogue.length - 1 : 0;
+      this.go(prev);
+    }
+  }
 
   checkClueTap(x, y) {
     const scene = searchScenes[this.stage];
@@ -281,7 +302,7 @@ class Game {
     // 触发飞行动画，找到物品时自动展开面板
     this.expandPanel();
     const foundCount = Object.keys(found).length;
-    const panelW  = W * 0.28;
+    const panelW  = W * 0.34;
     const slotH   = H * 0.082;
     const headerH = H * 0.044;
     const panelY  = H * 0.14;
@@ -329,6 +350,8 @@ class Game {
     const W = canvas.width, H = canvas.height;
     this.buttons = [];
 
+
+
     // 自动折叠面板
     if (!this.panelCollapsed && this.panelCollapseAt > 0 && Date.now() > this.panelCollapseAt) {
       this.panelCollapsed  = true;
@@ -337,9 +360,17 @@ class Game {
 
     this.drawBackground(W, H);
 
-    if      (scenes[this.stage])    this.drawStoryScene(scenes[this.stage], W, H);
+    if (this.stage === 'blackout') { ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#fff'; ctx.shadowColor='rgba(255,255,255,0.25)'; ctx.shadowBlur=6; ctx.font='bold '+Math.round(W*0.042)+'px "PingFang SC","Microsoft YaHei",Arial'; ctx.textAlign='center'; var t=scenes.blackout.dialogue[this.dialogueIndex].text; var mw=W*0.82; var lh=Math.round(W*0.06); var al=[]; t.split('\\n').forEach(function(p){var ln='';[...p].forEach(function(c){var ts=ln+c;if(ctx.measureText(ts).width>mw&&ln){al.push(ln);ln=c;}else ln=ts;});if(ln)al.push(ln);}); var sy=(H-al.length*lh)/2; al.forEach(function(l,i){ctx.fillText(l,W/2,sy+i*lh+lh*0.35);}); ctx.textAlign='left'; ctx.shadowBlur=0; }
+    else if (scenes[this.stage])    this.drawStoryScene(scenes[this.stage], W, H);
     else if (this.isSearchStage())  this.drawSearchScene(searchScenes[this.stage], W, H);
     else if (this.stage === 'question') this.drawQuestionScene(W, H);
+
+    if (this.stage !== "result" && !this.isSearchStage() && !(this.stage === "bridge" && this.dialogueIndex === 0) && !(this.stage === "preQuestion" && this.dialogueIndex === 0)) {
+      ctx.fillStyle = "#e7b95a";
+      ctx.font = `bold ${Math.round(W*0.042)}px "PingFang SC","Microsoft YaHei",Arial`;
+      ctx.fillText("◀ 返回", 22, H - 22);
+      this.buttons.push({x:8, y:H-48, width:Math.round(W*0.2), height:44, onTap: () => this.goBack()});
+    }
 
     this.drawToast(W, H);
   }
@@ -357,9 +388,31 @@ class Game {
   // ── 剧情界面 ──────────────────────────────────────────────────────────────
   drawStoryScene(scene, W, H) {
     const visualBottom = H * 0.72;
-    this.drawSceneImage(this.stage, 0, 0, W, visualBottom, W, H);
+    const line = scene.dialogue[this.dialogueIndex];
 
-    // 顶部眉标 + 标题遮罩
+    // 当前对白行有自定义背景图时优先用它
+    if (line && line.bg && dialogueBgImages[line.bg] && dialogueBgImages[line.bg].width) {
+      const img = dialogueBgImages[line.bg];
+      const scale = Math.max(W / img.width, visualBottom / img.height);
+      const sw = W / scale, sh = visualBottom / scale;
+      const sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, visualBottom);
+    } else {
+      this.drawSceneImage(this.stage, 0, 0, W, visualBottom, W, H);
+    }
+
+   // 顶部眉标 + 标题遮罩
+    if (line.portrait && cardImages[line.portrait] && cardImages[line.portrait].width) {
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillRect(0, 0, W, visualBottom);
+      const img = cardImages[line.portrait];
+      const ph = visualBottom * 0.55;
+      const pw = img.width * ph / img.height;
+      var px = (W - pw) / 2;
+      if (line.portrait === '图书馆管理员') px = W * 0.05;
+      else if (line.portrait === '神秘戴耳机同学') px = W - pw - W * 0.05;
+      ctx.drawImage(img, px, (visualBottom - ph) * 0.55, pw, ph);
+    }
     const grad = ctx.createLinearGradient(0, 0, 0, 80);
     grad.addColorStop(0, 'rgba(0,0,0,0.7)');
     grad.addColorStop(1, 'rgba(0,0,0,0)');
@@ -370,7 +423,6 @@ class Game {
     this.drawTitle(scene.title, 22, 62, W);
 
     // 对白框
-    const line = scene.dialogue[this.dialogueIndex];
     const boxY = visualBottom;
 
     ctx.fillStyle = 'rgba(9,11,12,0.95)';
@@ -433,25 +485,12 @@ class Game {
         const cx = clue.x * W, cy = clue.y * H;
         const iconSize = (clue.size || 0.08) * W;
         const icon = clueIcons[clue.id];
-        if (icon && icon.naturalWidth) {
-          // 1. 桌面投影椭圆（让物品看起来平放在桌上）
-          ctx.save();
-          ctx.globalAlpha = 0.35;
-          ctx.fillStyle = 'rgba(0,0,0,0.7)';
-          ctx.beginPath();
-          ctx.ellipse(cx, cy + iconSize * 0.42, iconSize * 0.45, iconSize * 0.1, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        if (icon && icon.width) {
 
           // 2. 图标本体（带轻微蓝绿环境光色调）
           ctx.save();
-          ctx.globalAlpha = 0.88;
+          ctx.globalAlpha = 0.85;
           ctx.drawImage(icon, cx - iconSize / 2, cy - iconSize / 2, iconSize, iconSize);
-          // 3. 蓝绿色环境光叠层（模拟监控屏幕光照）
-          ctx.globalCompositeOperation = 'multiply';
-          ctx.globalAlpha = 0.25;
-          ctx.fillStyle = '#3a5560';
-          ctx.fillRect(cx - iconSize / 2, cy - iconSize / 2, iconSize, iconSize);
           ctx.restore();
         } else {
           ctx.fillStyle = 'rgba(231,185,90,0.7)';
@@ -488,7 +527,7 @@ class Game {
     ctx.textAlign = 'left';
 
     // 右侧"已找到"面板（向右折叠）
-    const panelW     = W * 0.28;
+    const panelW     = W * 0.34;
     const slotH      = H * 0.082;
     const headerH    = H * 0.044;
     const panelY     = H * 0.14;
@@ -569,7 +608,7 @@ class Game {
         const iconSize = slotH * 0.78;
         const icon     = scene.embedded ? null : clueIcons[clue.id];
         let textStartX;
-        if (icon && icon.naturalWidth) {
+        if (icon && icon.width) {
           ctx.drawImage(icon, panelX + 5, slotY + (slotH - iconSize) * 0.5, iconSize, iconSize);
           textStartX = panelX + 5 + iconSize + 4;
         } else {
@@ -620,7 +659,7 @@ class Game {
         ctx.textAlign = 'center';
         ctx.fillText(anim.label, cx, cy + size * 0.12);
         ctx.textAlign = 'left';
-      } else if (icon && icon.naturalWidth) {
+      } else if (icon && icon.width) {
         ctx.drawImage(icon, cx - size / 2, cy - size / 2, size, size);
       } else {
         // fallback圆形+首字
@@ -722,7 +761,7 @@ class Game {
           this.selectedEvidence === correctAnswer.evidence) {
         this.go('truth');
       } else {
-        this.showMessage('推理还差一点。注意朗读亭里的 K 歌系统——那才是关键证据。');
+        this.showMessage('推理还差一点。');
       }
     }, W);
   }
@@ -739,12 +778,12 @@ class Game {
     const imgAreaH = h * 0.68;
     const portrait = cardImages[item.name];
     const cx = x + w / 2;
-    if (portrait && portrait.naturalWidth) {
+    if (portrait && portrait.width) {
       // cover fit：保持比例居中裁剪
-      const scale = Math.max(w / portrait.naturalWidth, imgAreaH / portrait.naturalHeight);
+      const scale = Math.max(w / portrait.width, imgAreaH / portrait.height);
       const sw = w / scale, sh = imgAreaH / scale;
-      const sx = (portrait.naturalWidth - sw) / 2;
-      const sy = Math.max(0, (portrait.naturalHeight - sh) * 0.1); // 偏上裁，露出脸
+      const sx = (portrait.width - sw) / 2;
+      const sy = Math.max(0, (portrait.height - sh) * 0.1); // 偏上裁，露出脸
       ctx.save();
       ctx.beginPath();
       this.roundRect(x, y, w, imgAreaH, 8, false, false);
@@ -797,12 +836,12 @@ class Game {
     const cx = x + w / 2;
     const imgAreaH = h * 0.65;
     const evidenceImg = cardImages[item.name];
-    if (evidenceImg && evidenceImg.naturalWidth) {
+    if (evidenceImg && evidenceImg.width) {
       // 等比居中填充图片区域
-      const scale = Math.max(w / evidenceImg.naturalWidth, imgAreaH / evidenceImg.naturalHeight);
+      const scale = Math.max(w / evidenceImg.width, imgAreaH / evidenceImg.height);
       const sw = w / scale, sh = imgAreaH / scale;
-      const sx = (evidenceImg.naturalWidth - sw) / 2;
-      const sy = (evidenceImg.naturalHeight - sh) / 2;
+      const sx = (evidenceImg.width - sw) / 2;
+      const sy = (evidenceImg.height - sh) / 2;
       ctx.save();
       ctx.beginPath();
       this.roundRect(x, y, w, imgAreaH, 8, false, false);
@@ -959,7 +998,7 @@ class Game {
   // ── 场景图绘制（cover 模式）────────────────────────────────────────────────
   drawSceneImage(stage, x, y, w, h, W, H) {
     const img = loadedImages[stage];
-    if (!img || !img.naturalWidth) {
+    if (!img || !img.width) {
       // 兜底渐变
       const g = ctx.createLinearGradient(0, y, 0, y+h);
       g.addColorStop(0, '#101923'); g.addColorStop(0.55, '#2b3134'); g.addColorStop(1, '#17191d');
@@ -967,23 +1006,27 @@ class Game {
       ctx.fillRect(x, y, w, h);
       return;
     }
-    const scale = Math.max(w/img.naturalWidth, h/img.naturalHeight);
+    const scale = Math.max(w/img.width, h/img.height);
     const sw = w/scale, sh = h/scale;
-    const sx = (img.naturalWidth - sw)/2, sy = (img.naturalHeight - sh)/2;
+    const sx = (img.width - sw)/2, sy = (img.height - sh)/2;
     ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
   }
 
   // ── 工具函数 ──────────────────────────────────────────────────────────────
   wrapText(text, x, y, maxWidth, lineHeight) {
-    const chars = [...text]; let line='', cursor=y;
-    chars.forEach(ch => {
-      const test = line+ch;
-      if (ctx.measureText(test).width > maxWidth && line) {
-        ctx.fillText(line, x, cursor); line=ch; cursor+=lineHeight;
-      } else line=test;
-    });
-    if (line) ctx.fillText(line, x, cursor);
-    return cursor + lineHeight;
+    let cursor = y;
+    for (const paragraph of text.split('\n')) {
+      const chars = [...paragraph]; let line = '';
+      chars.forEach(ch => {
+        const test = line + ch;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, cursor); line = ch; cursor += lineHeight;
+        } else line = test;
+      });
+      if (line) { ctx.fillText(line, x, cursor); }
+      cursor += lineHeight;
+    }
+    return cursor;
   }
 
   wrapCenteredText(text, cx, y, maxWidth, lineHeight) {
@@ -1017,3 +1060,4 @@ class Game {
 
 // 启动
 new Game();
+

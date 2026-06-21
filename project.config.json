@@ -52,16 +52,60 @@
   "packOptions": {
     "ignore": [
       {
-        "type": "folder",
-        "value": "docs"
+        "value": "docs",
+        "type": "folder"
       },
       {
-        "type": "folder",
-        "value": "tools"
+        "value": "tools",
+        "type": "folder"
       },
       {
-        "type": "file",
-        "value": "audio/suspense_bgm.wav"
+        "value": "audio/suspense_bgm.wav",
+        "type": "file"
+      },
+      {
+        "value": "public",
+        "type": "folder"
+      },
+      {
+        "value": "output",
+        "type": "folder"
+      },
+      {
+        "value": "dist",
+        "type": "folder"
+      },
+      {
+        "value": "index.html",
+        "type": "file"
+      },
+      {
+        "value": "server.js",
+        "type": "file"
+      },
+      {
+        "value": "vite.config.js",
+        "type": "file"
+      },
+      {
+        "value": "package.json",
+        "type": "file"
+      },
+      {
+        "value": "package-lock.json",
+        "type": "file"
+      },
+      {
+        "value": "start.sh",
+        "type": "file"
+      },
+      {
+        "value": "git.exe.stackdump",
+        "type": "file"
+      },
+      {
+        "value": "src/data",
+        "type": "folder"
       }
     ],
     "include": []

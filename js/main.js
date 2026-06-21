@@ -1,4 +1,4 @@
-import './render';
+import { canvas } from './render';
 import DataBus from './databus';
 import Music from './runtime/music';
 import {
@@ -28,16 +28,16 @@ const H = windowHeight;
 
 // 每个剧情阶段对应的背景图资源，key 需要和 story.js 中的 stage 保持一致。
 const SCENE_IMAGES = {
-  prologue: 'images/current/club_fair.png',
-  caseSelect: 'images/current/case_file.png',
-  intro: 'images/current/library_entrance.png',
-  searchA: 'images/current/library_public_area.png',
-  bridge: 'images/current/library_speaker.png',
-  searchB: 'images/current/security_room.png',
-  preQuestion: 'images/current/suspects.png',
-  question: 'images/current/interrogation.png',
-  truth: 'images/current/karaoke_booth.png',
-  result: 'images/current/report.png'
+  prologue: 'images/case1/scenes/club_fair.jpg',
+  caseSelect: 'images/case1/scenes/case_file.jpg',
+  intro: 'images/case1/scenes/library_entrance.jpg',
+  searchA: 'images/case1/scenes/library_public_area.jpg',
+  bridge: 'images/case1/scenes/library_speaker.jpg',
+  searchB: 'images/case1/scenes/security_room.jpg',
+  preQuestion: 'images/case1/scenes/suspects.jpg',
+  question: 'images/case1/scenes/interrogation.jpg',
+  truth: 'images/case1/scenes/karaoke_booth.jpg',
+  result: 'images/case1/scenes/report.jpg'
 };
 
 // 预创建 wx 图片对象，渲染时直接 drawImage，避免每帧重复加载。
